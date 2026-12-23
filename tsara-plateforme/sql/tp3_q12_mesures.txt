@@ -1,0 +1,11 @@
+Le format de sortie est unaligned.
+=== 0. AVANT : aucune optimisation (balayage complet de la table)
+SET
+              ->  Index Only Scan using ix_perf_date_couvrant on fait_base f (actual time=0.017..3.906 rows=47345 loops=1)
+                    Index Cond: ((id_date >= 20261101) AND (id_date <= 20261130))
+                    ->  Seq Scan on dim_magasin m (actual time=0.003..0.004 rows=16 loops=1)
+              ->  Seq Scan on dim_produit p (actual time=0.008..0.010 rows=36 loops=1)
+Execution Time: 21.816 ms
+=== 1. Optimisation 1 : index couvrant (id_date) INCLUDE (colonnes lues)
+Chronométrage désactivé.
+psql:sql/tp3_q12_2_mesures.sql:18: ERROR:  relation "ix_perf_date_couvrant" already exists

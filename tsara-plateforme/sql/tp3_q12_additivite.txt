@@ -1,0 +1,36 @@
+--- A. La quantité est additive : somme des sous-totaux par catégorie = total de la ville
+     ville      | somme_des_categories | total_direct 
+----------------+----------------------+--------------
+ Ambalavao      |                 5088 |         5088
+ Ambohidratrimo |                 6282 |         6282
+ Ambositra      |                 6840 |         6840
+ Antananarivo   |                25272 |        25272
+ Antsirabe      |                12000 |        12000
+ Antsiranana    |                 6498 |         6498
+ Fianarantsoa   |                11052 |        11052
+ Mahajanga      |                 4944 |         4944
+ Toamasina      |                10506 |        10506
+ Toliara        |                 5880 |         5880
+(10 lignes)
+
+--- B. Le nombre de livraisons N EST PAS additif sur la catégorie : la somme dépasse le vrai nombre
+     ville      | somme_des_categories | vrai_nb_livraisons 
+----------------+----------------------+--------------------
+ Ambalavao      |                   94 |                 25
+ Ambohidratrimo |                  113 |                 32
+ Ambositra      |                  121 |                 31
+ Antananarivo   |                  498 |                138
+ Antsirabe      |                  234 |                 63
+ Antsiranana    |                  110 |                 32
+ Fianarantsoa   |                  219 |                 60
+ Mahajanga      |                   96 |                 26
+ Toamasina      |                  211 |                 59
+ Toliara        |                  131 |                 36
+(10 lignes)
+
+--- C. Total général : somme des 10 villes (additif, car un bon appartient à une seule ville) mais pas des 6 catégories
+ vrai_total | somme_des_6_categories | somme_des_10_villes 
+------------+------------------------+---------------------
+        502 |                   1827 |                 502
+(1 ligne)
+

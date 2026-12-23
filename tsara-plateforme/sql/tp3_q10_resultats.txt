@@ -1,0 +1,305 @@
+--- (a) Quantité par ville et par catégorie : AGRÉGATION (GROUP BY) à deux axes
+     ville      |     categorie     | quantite 
+----------------+-------------------+----------
+ Ambalavao      | Boissons          |      702
+ Ambalavao      | Conserves         |      852
+ Ambalavao      | Entretien         |      774
+ Ambalavao      | Hygiène           |      840
+ Ambalavao      | Produits laitiers |      462
+ Ambalavao      | Épicerie          |     1458
+ Ambohidratrimo | Boissons          |      990
+ Ambohidratrimo | Conserves         |     1116
+ Ambohidratrimo | Entretien         |      858
+ Ambohidratrimo | Hygiène           |      930
+ Ambohidratrimo | Produits laitiers |      708
+ Ambohidratrimo | Épicerie          |     1680
+ Ambositra      | Boissons          |     1710
+ Ambositra      | Conserves         |      762
+ Ambositra      | Entretien         |      648
+ Ambositra      | Hygiène           |     1212
+ Ambositra      | Produits laitiers |      876
+ Ambositra      | Épicerie          |     1632
+ Antananarivo   | Boissons          |     4452
+ Antananarivo   | Conserves         |     4902
+ Antananarivo   | Entretien         |     2904
+ Antananarivo   | Hygiène           |     4602
+ Antananarivo   | Produits laitiers |     2586
+ Antananarivo   | Épicerie          |     5826
+ Antsirabe      | Boissons          |     1656
+ Antsirabe      | Conserves         |     2148
+ Antsirabe      | Entretien         |     1260
+ Antsirabe      | Hygiène           |     1554
+ Antsirabe      | Produits laitiers |     1998
+ Antsirabe      | Épicerie          |     3384
+ Antsiranana    | Boissons          |     1188
+ Antsiranana    | Conserves         |     1134
+ Antsiranana    | Entretien         |      690
+ Antsiranana    | Hygiène           |     1224
+ Antsiranana    | Produits laitiers |      684
+ Antsiranana    | Épicerie          |     1578
+ Fianarantsoa   | Boissons          |     1770
+ Fianarantsoa   | Conserves         |     1512
+ Fianarantsoa   | Entretien         |     1752
+ Fianarantsoa   | Hygiène           |     1614
+ Fianarantsoa   | Produits laitiers |     1326
+ Fianarantsoa   | Épicerie          |     3078
+ Mahajanga      | Boissons          |     1062
+ Mahajanga      | Conserves         |      948
+ Mahajanga      | Entretien         |      510
+ Mahajanga      | Hygiène           |      582
+ Mahajanga      | Produits laitiers |      726
+ Mahajanga      | Épicerie          |     1116
+ Toamasina      | Boissons          |     1440
+ Toamasina      | Conserves         |     1956
+ Toamasina      | Entretien         |     1668
+ Toamasina      | Hygiène           |     1854
+ Toamasina      | Produits laitiers |     1260
+ Toamasina      | Épicerie          |     2328
+ Toliara        | Boissons          |     1218
+ Toliara        | Conserves         |      852
+ Toliara        | Entretien         |     1098
+ Toliara        | Hygiène           |      930
+ Toliara        | Produits laitiers |      702
+ Toliara        | Épicerie          |     1080
+(60 lignes)
+
+--- (b) Totaux par ville, par région et général : ROLLUP (sous-totaux hiérarchiques)
+      region      |     ville      | quantite 
+------------------+----------------+----------
+ Amoron'i Mania   | Ambositra      |     6840
+ Amoron'i Mania   | (total région) |     6840
+ Analamanga       | Ambohidratrimo |     6282
+ Analamanga       | Antananarivo   |    25272
+ Analamanga       | (total région) |    31554
+ Atsimo-Andrefana | Toliara        |     5880
+ Atsimo-Andrefana | (total région) |     5880
+ Atsinanana       | Toamasina      |    10506
+ Atsinanana       | (total région) |    10506
+ Boeny            | Mahajanga      |     4944
+ Boeny            | (total région) |     4944
+ Diana            | Antsiranana    |     6498
+ Diana            | (total région) |     6498
+ Haute Matsiatra  | Ambalavao      |     5088
+ Haute Matsiatra  | Fianarantsoa   |    11052
+ Haute Matsiatra  | (total région) |    16140
+ Vakinankaratra   | Antsirabe      |    12000
+ Vakinankaratra   | (total région) |    12000
+ TOTAL GÉNÉRAL    | (total région) |    94362
+(19 lignes)
+
+--- (c) Région x catégorie avec tous les sous-totaux : CUBE
+      region      |     categorie     | quantite 
+------------------+-------------------+----------
+ Amoron'i Mania   | Boissons          |     1710
+ Amoron'i Mania   | Conserves         |      762
+ Amoron'i Mania   | Entretien         |      648
+ Amoron'i Mania   | Hygiène           |     1212
+ Amoron'i Mania   | Produits laitiers |      876
+ Amoron'i Mania   | Épicerie          |     1632
+ Amoron'i Mania   | TOUTES            |     6840
+ Analamanga       | Boissons          |     5442
+ Analamanga       | Conserves         |     6018
+ Analamanga       | Entretien         |     3762
+ Analamanga       | Hygiène           |     5532
+ Analamanga       | Produits laitiers |     3294
+ Analamanga       | Épicerie          |     7506
+ Analamanga       | TOUTES            |    31554
+ Atsimo-Andrefana | Boissons          |     1218
+ Atsimo-Andrefana | Conserves         |      852
+ Atsimo-Andrefana | Entretien         |     1098
+ Atsimo-Andrefana | Hygiène           |      930
+ Atsimo-Andrefana | Produits laitiers |      702
+ Atsimo-Andrefana | Épicerie          |     1080
+ Atsimo-Andrefana | TOUTES            |     5880
+ Atsinanana       | Boissons          |     1440
+ Atsinanana       | Conserves         |     1956
+ Atsinanana       | Entretien         |     1668
+ Atsinanana       | Hygiène           |     1854
+ Atsinanana       | Produits laitiers |     1260
+ Atsinanana       | Épicerie          |     2328
+ Atsinanana       | TOUTES            |    10506
+ Boeny            | Boissons          |     1062
+ Boeny            | Conserves         |      948
+ Boeny            | Entretien         |      510
+ Boeny            | Hygiène           |      582
+ Boeny            | Produits laitiers |      726
+ Boeny            | Épicerie          |     1116
+ Boeny            | TOUTES            |     4944
+ Diana            | Boissons          |     1188
+ Diana            | Conserves         |     1134
+ Diana            | Entretien         |      690
+ Diana            | Hygiène           |     1224
+ Diana            | Produits laitiers |      684
+ Diana            | Épicerie          |     1578
+ Diana            | TOUTES            |     6498
+ Haute Matsiatra  | Boissons          |     2472
+ Haute Matsiatra  | Conserves         |     2364
+ Haute Matsiatra  | Entretien         |     2526
+ Haute Matsiatra  | Hygiène           |     2454
+ Haute Matsiatra  | Produits laitiers |     1788
+ Haute Matsiatra  | Épicerie          |     4536
+ Haute Matsiatra  | TOUTES            |    16140
+ Vakinankaratra   | Boissons          |     1656
+ Vakinankaratra   | Conserves         |     2148
+ Vakinankaratra   | Entretien         |     1260
+ Vakinankaratra   | Hygiène           |     1554
+ Vakinankaratra   | Produits laitiers |     1998
+ Vakinankaratra   | Épicerie          |     3384
+ Vakinankaratra   | TOUTES            |    12000
+ TOUTES           | Boissons          |    16188
+ TOUTES           | Conserves         |    16182
+ TOUTES           | Entretien         |    12162
+ TOUTES           | Hygiène           |    15342
+ TOUTES           | Produits laitiers |    11328
+ TOUTES           | Épicerie          |    23160
+ TOUTES           | TOUTES            |    94362
+(63 lignes)
+
+--- (d) Novembre 2026 par catégorie : SLICE (une dimension fixée)
+     categorie     | quantite 
+-------------------+----------
+ Boissons          |     7344
+ Conserves         |     6876
+ Entretien         |     4686
+ Hygiène           |     6828
+ Produits laitiers |     4854
+ Épicerie          |     9504
+(6 lignes)
+
+--- (e) Octobre 2026, Épicerie et Boissons, Analamanga et Haute Matsiatra : DICE (sous-cube)
+     region      | categorie | quantite 
+-----------------+-----------+----------
+ Analamanga      | Boissons  |     2382
+ Analamanga      | Épicerie  |     3594
+ Haute Matsiatra | Boissons  |     1296
+ Haute Matsiatra | Épicerie  |     2022
+(4 lignes)
+
+--- (f) Deux magasins les plus livrés de chaque région : TOP-N par groupe (fonction de fenêtre RANK)
+      region      | ref_magasin |       nom_magasin        | quantite | rang 
+------------------+-------------+--------------------------+----------+------
+ Amoron'i Mania   | MAG-ATS-01  | Supérette Ambositra 1    |     6840 |    1
+ Analamanga       | MAG-TNR-03  | Supérette Antananarivo 3 |     6684 |    1
+ Analamanga       | MAG-TNR-02  | Supérette Antananarivo 2 |     6396 |    2
+ Atsimo-Andrefana | MAG-TLE-01  | Supérette Toliara 1      |     5880 |    1
+ Atsinanana       | MAG-TMM-01  | Supérette Toamasina 1    |     5748 |    1
+ Atsinanana       | MAG-TMM-02  | Supérette Toamasina 2    |     4758 |    2
+ Boeny            | MAG-MJN-01  | Supérette Mahajanga 1    |     4944 |    1
+ Diana            | MAG-DIE-01  | Supérette Antsiranana 1  |     6498 |    1
+ Haute Matsiatra  | MAG-FIA-01  | Supérette Fianarantsoa 1 |     5532 |    1
+ Haute Matsiatra  | MAG-FIA-02  | Supérette Fianarantsoa 2 |     5520 |    2
+ Vakinankaratra   | MAG-ATB-02  | Supérette Antsirabe 2    |     6168 |    1
+ Vakinankaratra   | MAG-ATB-01  | Supérette Antsirabe 1    |     5832 |    2
+(12 lignes)
+
+--- (g) Évolution mensuelle par catégorie en % : comparaison dans le temps (LAG)
+     categorie     | annee | mois | quantite | mois_precedent | evolution_pct 
+-------------------+-------+------+----------+----------------+---------------
+ Boissons          |  2026 |   10 |     7428 |                |              
+ Boissons          |  2026 |   11 |     7344 |           7428 |          -1.1
+ Boissons          |  2026 |   12 |     1416 |           7344 |         -80.7
+ Conserves         |  2026 |   10 |     7812 |                |              
+ Conserves         |  2026 |   11 |     6876 |           7812 |         -12.0
+ Conserves         |  2026 |   12 |     1494 |           6876 |         -78.3
+ Entretien         |  2026 |   10 |     6630 |                |              
+ Entretien         |  2026 |   11 |     4686 |           6630 |         -29.3
+ Entretien         |  2026 |   12 |      846 |           4686 |         -81.9
+ Hygiène           |  2026 |   10 |     7140 |                |              
+ Hygiène           |  2026 |   11 |     6828 |           7140 |          -4.4
+ Hygiène           |  2026 |   12 |     1374 |           6828 |         -79.9
+ Produits laitiers |  2026 |   10 |     5610 |                |              
+ Produits laitiers |  2026 |   11 |     4854 |           5610 |         -13.5
+ Produits laitiers |  2026 |   12 |      864 |           4854 |         -82.2
+ Épicerie          |  2026 |   10 |    11904 |                |              
+ Épicerie          |  2026 |   11 |     9504 |          11904 |         -20.2
+ Épicerie          |  2026 |   12 |     1752 |           9504 |         -81.6
+(18 lignes)
+
+--- (h) Nombre de livraisons et quantité moyenne par livraison, par ville : AGRÉGATION avec COUNT DISTINCT
+     ville      | nb_livraisons | quantite | quantite_moyenne_par_livraison 
+----------------+---------------+----------+--------------------------------
+ Ambalavao      |            25 |     5088 |                          203.5
+ Ambohidratrimo |            32 |     6282 |                          196.3
+ Ambositra      |            31 |     6840 |                          220.6
+ Antananarivo   |           138 |    25272 |                          183.1
+ Antsirabe      |            63 |    12000 |                          190.5
+ Antsiranana    |            32 |     6498 |                          203.1
+ Fianarantsoa   |            60 |    11052 |                          184.2
+ Mahajanga      |            26 |     4944 |                          190.2
+ Toamasina      |            59 |    10506 |                          178.1
+ Toliara        |            36 |     5880 |                          163.3
+(10 lignes)
+
+--- (i) Catégories livrées par chaque fournisseur : croisement fournisseur x catégorie
+      nom_fournisseur       |     categorie     | quantite 
+----------------------------+-------------------+----------
+ Boissons de l'Île          | Boissons          |     6030
+ Clean Océan Indien         | Entretien         |     4878
+ Conserverie du Sud         | Conserves         |     8706
+ Conserverie du Sud         | Épicerie          |     5148
+ Coopérative Betsileo       | Produits laitiers |     4440
+ Coopérative Betsileo       | Épicerie          |     5148
+ Hygie Mada                 | Entretien         |     7284
+ Hygie Mada                 | Hygiène           |     9006
+ Import Express Toamasina   | Boissons          |     4950
+ Import Express Toamasina   | Hygiène           |     6336
+ Import Express Toamasina   | Épicerie          |     4638
+ Laiterie des Hautes Terres | Boissons          |     5208
+ Laiterie des Hautes Terres | Produits laitiers |     6888
+ Ravinala Agro              | Conserves         |     7476
+ Ravinala Agro              | Épicerie          |     8226
+(15 lignes)
+
+--- (j) Part de chaque catégorie dans le volume de chaque région : RATIO à la région (fonction de fenêtre)
+      region      |     categorie     | quantite | part_pct 
+------------------+-------------------+----------+----------
+ Amoron'i Mania   | Boissons          |     1710 |     25.0
+ Amoron'i Mania   | Épicerie          |     1632 |     23.9
+ Amoron'i Mania   | Hygiène           |     1212 |     17.7
+ Amoron'i Mania   | Produits laitiers |      876 |     12.8
+ Amoron'i Mania   | Conserves         |      762 |     11.1
+ Amoron'i Mania   | Entretien         |      648 |      9.5
+ Analamanga       | Épicerie          |     7506 |     23.8
+ Analamanga       | Conserves         |     6018 |     19.1
+ Analamanga       | Hygiène           |     5532 |     17.5
+ Analamanga       | Boissons          |     5442 |     17.2
+ Analamanga       | Entretien         |     3762 |     11.9
+ Analamanga       | Produits laitiers |     3294 |     10.4
+ Atsimo-Andrefana | Boissons          |     1218 |     20.7
+ Atsimo-Andrefana | Entretien         |     1098 |     18.7
+ Atsimo-Andrefana | Épicerie          |     1080 |     18.4
+ Atsimo-Andrefana | Hygiène           |      930 |     15.8
+ Atsimo-Andrefana | Conserves         |      852 |     14.5
+ Atsimo-Andrefana | Produits laitiers |      702 |     11.9
+ Atsinanana       | Épicerie          |     2328 |     22.2
+ Atsinanana       | Conserves         |     1956 |     18.6
+ Atsinanana       | Hygiène           |     1854 |     17.6
+ Atsinanana       | Entretien         |     1668 |     15.9
+ Atsinanana       | Boissons          |     1440 |     13.7
+ Atsinanana       | Produits laitiers |     1260 |     12.0
+ Boeny            | Épicerie          |     1116 |     22.6
+ Boeny            | Boissons          |     1062 |     21.5
+ Boeny            | Conserves         |      948 |     19.2
+ Boeny            | Produits laitiers |      726 |     14.7
+ Boeny            | Hygiène           |      582 |     11.8
+ Boeny            | Entretien         |      510 |     10.3
+ Diana            | Épicerie          |     1578 |     24.3
+ Diana            | Hygiène           |     1224 |     18.8
+ Diana            | Boissons          |     1188 |     18.3
+ Diana            | Conserves         |     1134 |     17.5
+ Diana            | Entretien         |      690 |     10.6
+ Diana            | Produits laitiers |      684 |     10.5
+ Haute Matsiatra  | Épicerie          |     4536 |     28.1
+ Haute Matsiatra  | Entretien         |     2526 |     15.7
+ Haute Matsiatra  | Boissons          |     2472 |     15.3
+ Haute Matsiatra  | Hygiène           |     2454 |     15.2
+ Haute Matsiatra  | Conserves         |     2364 |     14.6
+ Haute Matsiatra  | Produits laitiers |     1788 |     11.1
+ Vakinankaratra   | Épicerie          |     3384 |     28.2
+ Vakinankaratra   | Conserves         |     2148 |     17.9
+ Vakinankaratra   | Produits laitiers |     1998 |     16.7
+ Vakinankaratra   | Boissons          |     1656 |     13.8
+ Vakinankaratra   | Hygiène           |     1554 |     13.0
+ Vakinankaratra   | Entretien         |     1260 |     10.5
+(48 lignes)
+

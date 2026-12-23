@@ -1,0 +1,111 @@
+# =====================================================================
+# Plateforme Tsara Distribution : stockage objet + NiFi + PostgreSQL
+# Démarrage : docker compose up -d      Contrôle : docker compose ps
+#
+# Comment les services se joignent : tous sont sur le réseau par défaut de
+# Compose, où chaque service est joignable par SON NOM (pas par localhost) :
+#   NiFi      -> PostgreSQL  : jdbc:postgresql://postgres:5432/entrepot
+#   NiFi      -> stockage S3 : http://seaweedfs:8333   (accès "path-style")
+#   deposer_s3.py (sur votre machine) -> http://localhost:8333 (port publié)
+# =====================================================================
+services:
+
+  metabase:
+    image: metabase/metabase:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    volumes:
+      - metabase-data:/metabase-data
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+
+  # --- Stockage objet compatible S3 (SeaweedFS : master + volume + filer + S3 en un processus)
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    command: "server -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json"
+    ports:
+      - "8333:8333"      # API S3
+      - "9333:9333"      # master (interface web d'administration)
+    volumes:
+      - seaweed-data:/data
+      - ./seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:9333/cluster/status || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # --- Création du compartiment au démarrage (puis le conteneur s'arrête)
+  init-bucket:
+    image: amazon/aws-cli:latest
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: tsara_access
+      AWS_SECRET_ACCESS_KEY: tsara_secret_key
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until aws --endpoint-url http://seaweedfs:8333 s3 ls >/dev/null 2>&1; do echo "attente du S3..."; sleep 2; done
+        aws --endpoint-url http://seaweedfs:8333 s3 mb s3://tsara || true
+        echo "compartiment tsara prêt"
+    restart: "no"
+
+  # --- Entrepôt : le schéma et les fonctions sont créés au premier démarrage
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tsara
+      POSTGRES_PASSWORD: tsara
+      POSTGRES_DB: entrepot
+    ports:
+      - "5440:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro   # exécutés une seule fois, par ordre alphabétique
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tsara -d entrepot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # --- Ingestion et préparation : interface sur https://localhost:8443/nifi
+  nifi:
+    image: apache/nifi:2.0.0          # toute version 2.x convient
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    ports:
+      - "8444:8444"
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: admin
+      SINGLE_USER_CREDENTIALS_PASSWORD: motdepasse-nifi-2026   # 12 caractères minimum exigés
+      NIFI_WEB_HTTPS_PORT: "8444"
+      NIFI_JVM_HEAP_INIT: 1g
+      NIFI_JVM_HEAP_MAX: 2g
+    volumes:
+      - nifi-state:/opt/nifi/nifi-current/state
+      - nifi-db:/opt/nifi/nifi-current/database_repository
+      - nifi-flowfile:/opt/nifi/nifi-current/flowfile_repository
+      - nifi-content:/opt/nifi/nifi-current/content_repository
+      - nifi-provenance:/opt/nifi/nifi-current/provenance_repository
+      - nifi-conf:/opt/nifi/nifi-current/conf    # conserve le flux construit dans l'interface
+      - ./nifi/drivers:/opt/nifi/nifi-current/drivers:ro   # pilote JDBC PostgreSQL (voir README)
+
+volumes:
+  seaweed-data:
+  pg-data:
+  nifi-state:
+  nifi-db:
+  nifi-flowfile:
+  nifi-content:
+  nifi-provenance:
+  nifi-conf:
+  metabase-data:

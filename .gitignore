@@ -1,0 +1,4 @@
+Donnees_TP2_TP3/
+nifi/drivers/*.jar
+__pycache__/
+*.zip

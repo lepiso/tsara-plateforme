@@ -1,0 +1,11 @@
+{
+  "identities": [
+    {
+      "name": "tsara",
+      "credentials": [
+        { "accessKey": "tsara_access", "secretKey": "tsara_secret_key" }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}
